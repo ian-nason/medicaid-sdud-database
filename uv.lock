@@ -195,8 +195,8 @@ wheels = [
 
 [[package]]
 name = "datapond-build"
-version = "0.1.8"
-source = { git = "https://github.com/datapond-db/datapond-build?rev=c009a6a5177d228500a415dbdd7736ebf7324043#c009a6a5177d228500a415dbdd7736ebf7324043" }
+version = "0.1.9"
+source = { git = "https://github.com/datapond-db/datapond-build?rev=5ea2387c40d65dde21bbd19f8104744bdf0ab3ad#5ea2387c40d65dde21bbd19f8104744bdf0ab3ad" }
 dependencies = [
     { name = "duckdb" },
     { name = "huggingface-hub" },
@@ -384,7 +384,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "datapond-build", git = "https://github.com/datapond-db/datapond-build?rev=c009a6a5177d228500a415dbdd7736ebf7324043" },
+    { name = "datapond-build", git = "https://github.com/datapond-db/datapond-build?rev=5ea2387c40d65dde21bbd19f8104744bdf0ab3ad" },
     { name = "duckdb", specifier = ">=1.5,<1.6" },
 ]
 

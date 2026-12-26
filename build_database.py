@@ -290,9 +290,9 @@ def ingest(con, item: dict, raw: Path, log) -> dict:
              f"+ countif((non_medicaid_reimbursed IS NULL) <> "
              f"(trim(\"Non Medicaid Amount Reimbursed\") = '')) FROM {t}", lambda v: v == 0)
     ck.query(con, "units text is exact in the frozen DECIMAL: typed value casts back equal",
-             f"SELECT countif(units_reimbursed_qty IS NOT NULL AND "
-             f"trim(\"Units Reimbursed\")::decimal({units_prec},{units_scale}) "
-             f"<> units_reimbursed_qty) FROM {t}", lambda v: v == 0)
+             f"SELECT countif(try_cast(trim(\"Units Reimbursed\") AS "
+             f"decimal({units_prec},{units_scale})) IS DISTINCT FROM units_reimbursed_qty) "
+             f"FROM {t}", lambda v: v == 0)
     ck.report()
     ck.exit_if_failed()
 
@@ -456,7 +456,12 @@ def main() -> None:
     ck.exit_if_failed()
     con.close()
 
+    # provenance fields at the TOP level (datapond-build 0.1.9: the publish
+    # gate requires receipt.git_commit == the committed tree being published);
+    # the receipt is written to the scratch workdir, never into the repo, so
+    # the publishing tree stays clean; publication copies it into evidence/.
     receipt = {
+        **detect_build_provenance("python build_database.py"),
         "plan_frozen_utc": plan["frozen_utc"],
         "db": DB_NAME,
         "db_bytes": db_path.stat().st_size,
@@ -464,11 +469,9 @@ def main() -> None:
         "tables": receipts,
         "views": views,
         "gzip_sources": gzips,
-        "build": detect_build_provenance("python build_database.py"),
         "duckdb": duckdb.__version__,
     }
-    (REPO / "evidence").mkdir(exist_ok=True)
-    (REPO / "evidence" / "build-receipt.json").write_text(json.dumps(receipt, indent=1) + "\n")
+    (args.workdir / "build-receipt.json").write_text(json.dumps(receipt, indent=1) + "\n")
     log(f"DONE db={db_path} bytes={receipt['db_bytes']} sha256={receipt['db_sha256']}")
 
 

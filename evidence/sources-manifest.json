@@ -1,0 +1,48 @@
+{
+ "catalog": {
+  "url": "https://data.medicaid.gov/data.json",
+  "sha256": "f295d79c87d9d06d0334edab908bb49ca4a0fd4a705a0a929c76e4cebc89a73e",
+  "retrieved_utc": "2026-12-26T19:46:27Z",
+  "license_label": "https://www.usa.gov/publicdomain/label/1.0/",
+  "publisher": "Centers for Medicare & Medicaid Services, data.medicaid.gov"
+ },
+ "frozen_utc": "2026-12-26T19:59:02Z",
+ "landing": [
+  "https://data.medicaid.gov/dataset/158a1baa-5506-400a-8ec3-97756f0b0536",
+  "https://data.medicaid.gov/dataset/2957a7f9-9a15-453e-9afd-3bbdcbac8fd3"
+ ],
+ "national_total_faq": "https://www.medicaid.gov/faq/2020-04-09/91811",
+ "parse": "read_csv(all_varchar=true, header=true, delim=',', quote='\"', escape='\"', strict_mode=true) + force_not_null on every source column (blanks load as '')",
+ "restatements_note": "data.medicaid.gov restates PRIOR years: on 2026-11-24 the 2021-2026 files were all re-issued (sdudYYYY_updated11242026.csv) and the 2020 file carries updatedJuly2026; check recent historical distributions for revisions before assuming a later calendar year supersedes.",
+ "files": {
+  "sdud_2025": {
+   "title": "State Drug Utilization Data 2025",
+   "edition": "2025 file as restated 2026-11-24 (sdud2025_updated11242026.csv)",
+   "dataset_uuid": "158a1baa-5506-400a-8ec3-97756f0b0536",
+   "url": "https://download.medicaid.gov/data/sdud2025_updated11242026.csv",
+   "bytes": 509785751,
+   "sha256": "967c142333655e00d53b061ca8728bddc0155305aeb10cc1077fe8e2fce6a88a",
+   "last_modified": "Mon, 07 Dec 2026 17:11:42 GMT",
+   "etag": "\"c34bd973e8e8e4843d2846a8e85ec630:1796663502.997802\"",
+   "retrieved_utc": "2026-12-26T19:47:31Z",
+   "catalog_modified": "2026-11-24T16:28:32Z",
+   "license": "https://www.usa.gov/publicdomain/label/1.0/",
+   "rows": 5322430
+  },
+  "sdud_2026": {
+   "title": "State Drug Utilization Data 2026",
+   "edition": "2026 file as published/restated 2026-11-24 (sdud2026_updated11242026.csv; partial year)",
+   "dataset_uuid": "2957a7f9-9a15-453e-9afd-3bbdcbac8fd3",
+   "url": "https://download.medicaid.gov/data/sdud2026_updated11242026.csv",
+   "bytes": 250134035,
+   "sha256": "54313700c09758bbec0f7bc679b7f68e8446e460dffb065b2a4a90711d9c94a4",
+   "last_modified": "Tue, 24 Nov 2026 19:40:35 GMT",
+   "etag": "\"c5368ab11c2743e9468228c7c6b08508:1795549235.954437\"",
+   "retrieved_utc": "2026-12-26T19:47:41Z",
+   "catalog_modified": "2026-11-24T18:57:05Z",
+   "license": "https://www.usa.gov/publicdomain/label/1.0/",
+   "rows": 2609544
+  }
+ },
+ "raw_retained": "gzipped exact copies (deterministic gzip, roundtrip-verified to the pinned sha256) under sources/ in the HF release repo only (over GitHub's file-size limit); identities pinned in plan.json and locks/source-lock.json"
+}
