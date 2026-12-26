@@ -1,0 +1,33 @@
+{
+ "dataset_id": "medicaid-sdud",
+ "sources": [
+  {
+   "name": "data.medicaid.gov catalog",
+   "kind": "page",
+   "url": "https://data.medicaid.gov/data.json",
+   "note": "SDUD is restated: watch BOTH per-year dataset entries for new updatedMMDDYYYY distributions (2021-2026 were all re-issued 2026-11-24), never only the newest calendar year"
+  },
+  {
+   "name": "State Drug Utilization Data 2025",
+   "kind": "file",
+   "url": "https://download.medicaid.gov/data/sdud2025_updated11242026.csv",
+   "pinned": {
+    "etag": "\"c34bd973e8e8e4843d2846a8e85ec630:1796663502.997802\"",
+    "size": 509785751,
+    "last_modified": "Mon, 07 Dec 2026 17:11:42 GMT",
+    "sha256": "967c142333655e00d53b061ca8728bddc0155305aeb10cc1077fe8e2fce6a88a"
+   }
+  },
+  {
+   "name": "State Drug Utilization Data 2026",
+   "kind": "file",
+   "url": "https://download.medicaid.gov/data/sdud2026_updated11242026.csv",
+   "pinned": {
+    "etag": "\"c5368ab11c2743e9468228c7c6b08508:1795549235.954437\"",
+    "size": 250134035,
+    "last_modified": "Tue, 24 Nov 2026 19:40:35 GMT",
+    "sha256": "54313700c09758bbec0f7bc679b7f68e8446e460dffb065b2a4a90711d9c94a4"
+   }
+  }
+ ]
+}

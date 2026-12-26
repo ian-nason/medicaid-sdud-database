@@ -1,0 +1,39 @@
+{
+ "derived_from": {
+  "note": "downloaded directly from download.medicaid.gov by run-20261226b-fable medicaid lane; HTTP 200 plain client; sizes matched Content-Length exactly; 2025 file SHA-256-identical to the codex-audit-20261226 pilot"
+ },
+ "source_dir": "/mnt/c/Users/ignna/datapond-host-scratch/run-20261226b-fable/medicaid/raw",
+ "catalog": {
+  "url": "https://data.medicaid.gov/data.json",
+  "sha256": "f295d79c87d9d06d0334edab908bb49ca4a0fd4a705a0a929c76e4cebc89a73e",
+  "retrieved_utc": "2026-12-26T19:46:27Z"
+ },
+ "file_count": 2,
+ "total_bytes": 759919786,
+ "files": [
+  {
+   "file": "sdud2025_updated11242026.csv",
+   "url": "https://download.medicaid.gov/data/sdud2025_updated11242026.csv",
+   "sha256": "967c142333655e00d53b061ca8728bddc0155305aeb10cc1077fe8e2fce6a88a",
+   "bytes": 509785751,
+   "retrieved_utc": "2026-12-26T19:47:31Z",
+   "etag": "\"c34bd973e8e8e4843d2846a8e85ec630:1796663502.997802\"",
+   "last_modified": "Mon, 07 Dec 2026 17:11:42 GMT",
+   "dataset_uuid": "158a1baa-5506-400a-8ec3-97756f0b0536",
+   "catalog_modified": "2026-11-24T16:28:32Z",
+   "license": "https://www.usa.gov/publicdomain/label/1.0/"
+  },
+  {
+   "file": "sdud2026_updated11242026.csv",
+   "url": "https://download.medicaid.gov/data/sdud2026_updated11242026.csv",
+   "sha256": "54313700c09758bbec0f7bc679b7f68e8446e460dffb065b2a4a90711d9c94a4",
+   "bytes": 250134035,
+   "retrieved_utc": "2026-12-26T19:47:41Z",
+   "etag": "\"c5368ab11c2743e9468228c7c6b08508:1795549235.954437\"",
+   "last_modified": "Tue, 24 Nov 2026 19:40:35 GMT",
+   "dataset_uuid": "2957a7f9-9a15-453e-9afd-3bbdcbac8fd3",
+   "catalog_modified": "2026-11-24T18:57:05Z",
+   "license": "https://www.usa.gov/publicdomain/label/1.0/"
+  }
+ ]
+}

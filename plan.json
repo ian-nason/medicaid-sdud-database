@@ -1,0 +1,508 @@
+{
+ "frozen_utc": "2026-12-26T19:59:02Z",
+ "catalog": {
+  "url": "https://data.medicaid.gov/data.json",
+  "sha256": "f295d79c87d9d06d0334edab908bb49ca4a0fd4a705a0a929c76e4cebc89a73e",
+  "retrieved_utc": "2026-12-26T19:46:27Z"
+ },
+ "license": "https://www.usa.gov/publicdomain/label/1.0/",
+ "national_total_faq": "https://www.medicaid.gov/faq/2020-04-09/91811",
+ "landing": [
+  "https://data.medicaid.gov/dataset/158a1baa-5506-400a-8ec3-97756f0b0536",
+  "https://data.medicaid.gov/dataset/2957a7f9-9a15-453e-9afd-3bbdcbac8fd3"
+ ],
+ "publisher": "Centers for Medicare & Medicaid Services, data.medicaid.gov",
+ "parse": "read_csv(all_varchar=true, header=true, delim=',', quote='\"', escape='\"', strict_mode=true) + force_not_null on every source column (blanks load as '')",
+ "restatements_note": "data.medicaid.gov restates PRIOR years: on 2026-11-24 the 2021-2026 files were all re-issued (sdudYYYY_updated11242026.csv) and the 2020 file carries updatedJuly2026; check recent historical distributions for revisions before assuming a later calendar year supersedes.",
+ "regression_fixture": {
+  "file": "sdud2025_line61144.csv",
+  "physical_line": 61144,
+  "sha256": "ec41913fcb3940a22102e47a9969bcd28976c943f25aacf5a42739fe62f76b5c",
+  "fields": [
+   "FFSU",
+   "AL",
+   "00074165801",
+   "00074",
+   "1658",
+   "01",
+   "2025",
+   "4",
+   "false",
+   "ZEMPLAR, 5",
+   "00000000012.200",
+   "000000020",
+   "000000000053.61",
+   "0000000053.61",
+   "0000000000.00"
+  ],
+  "quoted_comma_fields": [
+   "ZEMPLAR, 5"
+  ]
+ },
+ "files": [
+  {
+   "table": "sdud_2025",
+   "data_year": "2025",
+   "dataset_uuid": "158a1baa-5506-400a-8ec3-97756f0b0536",
+   "title": "State Drug Utilization Data 2025",
+   "url": "https://download.medicaid.gov/data/sdud2025_updated11242026.csv",
+   "edition": "2025 file as restated 2026-11-24 (sdud2025_updated11242026.csv)",
+   "catalog_modified": "2026-11-24T16:28:32Z",
+   "file": "sdud2025_updated11242026.csv",
+   "bytes": 509785751,
+   "sha256": "967c142333655e00d53b061ca8728bddc0155305aeb10cc1077fe8e2fce6a88a",
+   "encoding": "utf-8",
+   "license": "https://www.usa.gov/publicdomain/label/1.0/",
+   "retrieved_utc": "2026-12-26T19:47:31Z",
+   "last_modified": "Mon, 07 Dec 2026 17:11:42 GMT",
+   "etag": "\"c34bd973e8e8e4843d2846a8e85ec630:1796663502.997802\"",
+   "grain": [
+    "Utilization Type",
+    "State",
+    "Year",
+    "Quarter",
+    "NDC"
+   ],
+   "rows": 5322430,
+   "cols": 15,
+   "header": [
+    "Utilization Type",
+    "State",
+    "NDC",
+    "Labeler Code",
+    "Product Code",
+    "Package Size",
+    "Year",
+    "Quarter",
+    "Suppression Used",
+    "Product Name",
+    "Units Reimbursed",
+    "Number of Prescriptions",
+    "Total Amount Reimbursed",
+    "Medicaid Amount Reimbursed",
+    "Non Medicaid Amount Reimbursed"
+   ],
+   "controls": {
+    "rows": 5322430,
+    "by_utilization_type": [
+     {
+      "util_type": "FFSU",
+      "n": 2507652,
+      "states": 52,
+      "ndcs": 44877,
+      "suppressed": 1342060,
+      "suppressed_values": 0,
+      "ndc_mismatch": 0,
+      "invalid": 0
+     },
+     {
+      "util_type": "MCOU",
+      "n": 2814778,
+      "states": 44,
+      "ndcs": 48336,
+      "suppressed": 1337057,
+      "suppressed_values": 0,
+      "ndc_mismatch": 0,
+      "invalid": 0
+     }
+    ],
+    "by_quarter": [
+     {
+      "quarter": 1,
+      "n": 1334081,
+      "suppressed": 672153,
+      "visible": 661928
+     },
+     {
+      "quarter": 2,
+      "n": 1328237,
+      "suppressed": 667932,
+      "visible": 660305
+     },
+     {
+      "quarter": 3,
+      "n": 1330017,
+      "suppressed": 669493,
+      "visible": 660524
+     },
+     {
+      "quarter": 4,
+      "n": 1330095,
+      "suppressed": 669539,
+      "visible": 660556
+     }
+    ],
+    "quarters_observed": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "state_codes": "AK,AL,AR,AZ,CA,CO,CT,DC,DE,FL,GA,HI,IA,ID,IL,IN,KS,KY,LA,MA,MD,ME,MI,MN,MO,MS,MT,NC,ND,NE,NH,NJ,NM,NV,NY,OH,OK,OR,PA,PR,RI,SC,SD,TN,TX,UT,VA,VT,WA,WI,WV,WY,XX",
+    "duplicate_keys": 0,
+    "years_in_file": [
+     "2025"
+    ],
+    "suppression_domain": [
+     "false",
+     "true"
+    ],
+    "utilization_type_domain": [
+     "FFSU",
+     "MCOU"
+    ],
+    "rx_nonconforming": 0,
+    "units_nonconforming": 0,
+    "total_nonconforming": 0,
+    "med_nonconforming": 0,
+    "nonmed_nonconforming": 0,
+    "units_max_scale": 3,
+    "units_max_int_digits": 11,
+    "blanks": {
+     "rx_blank": 2679117,
+     "units_blank": 2679117,
+     "total_blank": 2679117,
+     "med_blank": 2679117,
+     "nonmed_blank": 2679117
+    },
+    "suppression_semantics": {
+     "suppressed_rows": 2679117,
+     "suppressed_with_rx_or_total": 0,
+     "suppressed_with_units": 0,
+     "visible_with_blank_rx": 0,
+     "visible_with_blank_total": 0
+    },
+    "national_rows": 321161,
+    "national_suppressed": 82203
+   }
+  },
+  {
+   "table": "sdud_2026",
+   "data_year": "2026",
+   "dataset_uuid": "2957a7f9-9a15-453e-9afd-3bbdcbac8fd3",
+   "title": "State Drug Utilization Data 2026",
+   "url": "https://download.medicaid.gov/data/sdud2026_updated11242026.csv",
+   "edition": "2026 file as published/restated 2026-11-24 (sdud2026_updated11242026.csv; partial year)",
+   "catalog_modified": "2026-11-24T18:57:05Z",
+   "file": "sdud2026_updated11242026.csv",
+   "bytes": 250134035,
+   "sha256": "54313700c09758bbec0f7bc679b7f68e8446e460dffb065b2a4a90711d9c94a4",
+   "encoding": "utf-8",
+   "license": "https://www.usa.gov/publicdomain/label/1.0/",
+   "retrieved_utc": "2026-12-26T19:47:41Z",
+   "last_modified": "Tue, 24 Nov 2026 19:40:35 GMT",
+   "etag": "\"c5368ab11c2743e9468228c7c6b08508:1795549235.954437\"",
+   "grain": [
+    "Utilization Type",
+    "State",
+    "Year",
+    "Quarter",
+    "NDC"
+   ],
+   "rows": 2609544,
+   "cols": 15,
+   "header": [
+    "Utilization Type",
+    "State",
+    "NDC",
+    "Labeler Code",
+    "Product Code",
+    "Package Size",
+    "Year",
+    "Quarter",
+    "Suppression Used",
+    "Product Name",
+    "Units Reimbursed",
+    "Number of Prescriptions",
+    "Total Amount Reimbursed",
+    "Medicaid Amount Reimbursed",
+    "Non Medicaid Amount Reimbursed"
+   ],
+   "controls": {
+    "rows": 2609544,
+    "by_utilization_type": [
+     {
+      "util_type": "FFSU",
+      "n": 1251877,
+      "states": 52,
+      "ndcs": 41669,
+      "suppressed": 670172,
+      "suppressed_values": 0,
+      "ndc_mismatch": 0,
+      "invalid": 0
+     },
+     {
+      "util_type": "MCOU",
+      "n": 1357667,
+      "states": 42,
+      "ndcs": 43722,
+      "suppressed": 640496,
+      "suppressed_values": 0,
+      "ndc_mismatch": 0,
+      "invalid": 0
+     }
+    ],
+    "by_quarter": [
+     {
+      "quarter": 1,
+      "n": 1315796,
+      "suppressed": 657341,
+      "visible": 658455
+     },
+     {
+      "quarter": 2,
+      "n": 1293748,
+      "suppressed": 653327,
+      "visible": 640421
+     }
+    ],
+    "quarters_observed": [
+     1,
+     2
+    ],
+    "state_codes": "AK,AL,AR,AZ,CA,CO,CT,DC,DE,FL,GA,HI,IA,ID,IL,IN,KS,KY,LA,MA,MD,ME,MI,MN,MO,MS,MT,NC,ND,NE,NH,NJ,NM,NV,NY,OH,OK,OR,PA,PR,RI,SC,SD,TN,TX,UT,VA,VT,WA,WI,WV,WY,XX",
+    "duplicate_keys": 0,
+    "years_in_file": [
+     "2026"
+    ],
+    "suppression_domain": [
+     "false",
+     "true"
+    ],
+    "utilization_type_domain": [
+     "FFSU",
+     "MCOU"
+    ],
+    "rx_nonconforming": 0,
+    "units_nonconforming": 0,
+    "total_nonconforming": 0,
+    "med_nonconforming": 0,
+    "nonmed_nonconforming": 0,
+    "units_max_scale": 3,
+    "units_max_int_digits": 11,
+    "blanks": {
+     "rx_blank": 1310668,
+     "units_blank": 1310668,
+     "total_blank": 1310668,
+     "med_blank": 1310668,
+     "nonmed_blank": 1310668
+    },
+    "suppression_semantics": {
+     "suppressed_rows": 1310668,
+     "suppressed_with_rx_or_total": 0,
+     "suppressed_with_units": 0,
+     "visible_with_blank_rx": 0,
+     "visible_with_blank_total": 0
+    },
+    "national_rows": 159584,
+    "national_suppressed": 41155
+   }
+  }
+ ],
+ "total_rows": 7931974,
+ "catalog_entries": [
+  {
+   "@type": "Dataset",
+   "title": "NADAC (National Average Drug Acquisition Cost) 2025",
+   "identifier": "f38d0706-1239-442c-a3cc-40ef1b686ac0",
+   "description": "National Average Drug Acquisition Cost (NADAC) weekly reference data for the calendar year.",
+   "accessLevel": "public",
+   "modified": "2025-12-30T15:25:00Z",
+   "license": "https://www.usa.gov/publicdomain/label/1.0/",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Office of Communications (OC)",
+    "subOrganizationOf": [
+     {
+      "@type": "Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+     }
+    ]
+   },
+   "contactPoint": {
+    "fn": "Medicaid.gov",
+    "hasEmail": "mailto:Medicaid.gov@cms.hhs.gov"
+   },
+   "theme": [
+    "Drug Pricing and Payment"
+   ],
+   "keyword": [
+    "National Average Drug Acquisition Cost (NADAC)"
+   ],
+   "distribution": [
+    {
+     "@type": "Distribution",
+     "format": "csv",
+     "downloadURL": "https://download.medicaid.gov/data/nadac-national-average-drug-acquisition-cost-12-31-2025.csv",
+     "describedBy": {
+      "@type": "Distribution",
+      "accessURL": "https://data.medicaid.gov/api/1/metastore/schemas/data-dictionary/items/de58d5ec-4515-494e-ae3f-620200f72989",
+      "mediaType": "application/vnd.tableschema+json"
+     },
+     "license": "https://www.usa.gov/publicdomain/label/1.0/"
+    }
+   ],
+   "bureauCode": [
+    "009:00"
+   ],
+   "programCode": [
+    "009:000"
+   ],
+   "accessRights": "public"
+  },
+  {
+   "@type": "Dataset",
+   "title": "State Drug Utilization Data 2025",
+   "identifier": "158a1baa-5506-400a-8ec3-97756f0b0536",
+   "description": "Drug utilization data are reported by states for covered outpatient drugs that are paid for by state Medicaid agencies since the start of the Medicaid Drug Rebate Program. The data includes state, drug name, National Drug Code, number of prescriptions and dollars reimbursed. Data descriptions are available on Medicaid.gov: https://www.medicaid.gov/medicaid/prescription-drugs/state-drug-utilization-data/state-drug-utilization-data-faq",
+   "accessLevel": "public",
+   "issued": "2025-12-09T14:54:28Z",
+   "modified": "2026-11-24T16:28:32Z",
+   "license": "https://www.usa.gov/publicdomain/label/1.0/",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Office of Communications (OC)",
+    "subOrganizationOf": [
+     {
+      "@type": "Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+     }
+    ]
+   },
+   "contactPoint": {
+    "fn": "Medicaid.gov",
+    "hasEmail": "mailto:Medicaid.gov@cms.hhs.gov"
+   },
+   "theme": [
+    "State Drug Utilization"
+   ],
+   "keyword": [
+    "Pharmacy",
+    "Medicaid Reimbursements",
+    "Drug Utilization"
+   ],
+   "distribution": [
+    {
+     "@type": "Distribution",
+     "format": "csv",
+     "downloadURL": "https://download.medicaid.gov/data/sdud2025_updated11242026.csv",
+     "describedBy": {
+      "@type": "Distribution",
+      "accessURL": "https://data.medicaid.gov/api/1/metastore/schemas/data-dictionary/items/6eb01b59-271e-4a58-b9b8-2d17e2cbd34b",
+      "mediaType": "application/vnd.tableschema+json"
+     },
+     "license": "https://www.usa.gov/publicdomain/label/1.0/"
+    }
+   ],
+   "bureauCode": [
+    "009:38"
+   ],
+   "programCode": [
+    "009:076"
+   ],
+   "accessRights": "public"
+  },
+  {
+   "@type": "Dataset",
+   "title": "NADAC (National Average Drug Acquisition Cost) 2026",
+   "identifier": "fbb83258-11c7-47f5-8b18-5f8e79f7e704",
+   "description": "National Average Drug Acquisition Cost (NADAC) weekly reference data for the calendar year.",
+   "accessLevel": "public",
+   "modified": "2026-12-21T18:07:00Z",
+   "license": "https://www.usa.gov/publicdomain/label/1.0/",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Office of Communications (OC)",
+    "subOrganizationOf": [
+     {
+      "@type": "Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+     }
+    ]
+   },
+   "contactPoint": {
+    "fn": "Medicaid.gov",
+    "hasEmail": "mailto:Medicaid.gov@cms.hhs.gov"
+   },
+   "theme": [
+    "Drug Pricing and Payment"
+   ],
+   "keyword": [
+    "National Average Drug Acquisition Cost (NADAC)"
+   ],
+   "distribution": [
+    {
+     "@type": "Distribution",
+     "format": "csv",
+     "downloadURL": "https://download.medicaid.gov/data/nadac-national-average-drug-acquisition-cost-12-23-2026.csv",
+     "describedBy": {
+      "@type": "Distribution",
+      "accessURL": "https://data.medicaid.gov/api/1/metastore/schemas/data-dictionary/items/de58d5ec-4515-494e-ae3f-620200f72989",
+      "mediaType": "application/vnd.tableschema+json"
+     },
+     "license": "https://www.usa.gov/publicdomain/label/1.0/"
+    }
+   ],
+   "bureauCode": [
+    "009:38"
+   ],
+   "programCode": [
+    "009:076"
+   ],
+   "accessRights": "public"
+  },
+  {
+   "@type": "Dataset",
+   "title": "State Drug Utilization Data 2026",
+   "identifier": "2957a7f9-9a15-453e-9afd-3bbdcbac8fd3",
+   "description": "Drug utilization data are reported by states for covered outpatient drugs that are paid for by state Medicaid agencies since the start of the Medicaid Drug Rebate Program. The data includes state, drug name, National Drug Code, number of prescriptions and dollars reimbursed. Data descriptions are available on Medicaid.gov: https://www.medicaid.gov/medicaid/prescription-drugs/state-drug-utilization-data/state-drug-utilization-data-faq/index.html",
+   "accessLevel": "public",
+   "accrualPeriodicity": "R/P10Y",
+   "issued": "2026-07-10T21:07:58Z",
+   "modified": "2026-11-24T18:57:05Z",
+   "license": "https://www.usa.gov/publicdomain/label/1.0/",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Office of Communications (OC)",
+    "subOrganizationOf": [
+     {
+      "@type": "Organization",
+      "name": "Centers for Medicare & Medicaid Services (CMS)"
+     }
+    ]
+   },
+   "contactPoint": {
+    "fn": "medicaid.gov",
+    "hasEmail": "mailto:Medicaid.gov@cms.hhs.gov"
+   },
+   "theme": [
+    "State Drug Utilization"
+   ],
+   "keyword": [
+    "Pharmacy",
+    "Medicaid Reimbursements",
+    "Drug Utilization"
+   ],
+   "distribution": [
+    {
+     "@type": "Distribution",
+     "format": "csv",
+     "downloadURL": "https://download.medicaid.gov/data/sdud2026_updated11242026.csv",
+     "describedBy": {
+      "@type": "Distribution",
+      "accessURL": "https://data.medicaid.gov/api/1/metastore/schemas/data-dictionary/items/6eb01b59-271e-4a58-b9b8-2d17e2cbd34b",
+      "mediaType": "application/vnd.tableschema+json"
+     },
+     "license": "https://www.usa.gov/publicdomain/label/1.0/"
+    }
+   ],
+   "bureauCode": [
+    "009:38"
+   ],
+   "programCode": [
+    "009:076"
+   ],
+   "accessRights": "public"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+repo: Nason/medicaid-sdud-database
+file: medicaid-sdud.duckdb
+pretty_name: Medicaid State Drug Utilization Data (SDUD) - 2025 complete, 2026 observed quarters
+license: other
+license_name: us-public-domain
+license_link: https://www.usa.gov/publicdomain/label/1.0/
+tags: [medicaid, sdud, drug-utilization, prescriptions, pharmacy, ndc, reimbursement, cms, state-data, healthcare, public-data, duckdb]
+size_category: 1M<n<10M
+alias: db
+intro: |
+  The official State Drug Utilization Data (SDUD) files from
+  [data.medicaid.gov](https://data.medicaid.gov), one exact-copy table per
+  source vintage:
+
+  * `sdud_2025` - the 2025 file as restated 2026-11-24: 5,322,430 rows
+    (2,507,652 fee-for-service FFSU / 2,814,778 managed-care MCOU), all four
+    quarters, 2,679,117 suppressed rows.
+  * `sdud_2026` - the 2026 file as published/restated 2026-11-24, a PARTIAL
+    year labeled by its observed quarters.
+
+  Grain: year x quarter x state-or-national code x utilization type x NDC
+  (verified unique, zero duplicates). Per row: product name, NDC components
+  (labeler/product/package - verified to recompose the NDC exactly), units
+  reimbursed, prescription counts and total/Medicaid/non-Medicaid
+  reimbursement for covered outpatient drugs reported under the Medicaid Drug
+  Rebate Program. Every source column is an exact VARCHAR copy under its
+  source name (blanks '' are suppression or unreported cells, never zero),
+  plus derived typed columns (`year_num`, `quarter_num`, `suppressed`,
+  `is_national`, `units_reimbursed_qty`, `prescriptions`, `total_reimbursed`,
+  `medicaid_reimbursed`, `non_medicaid_reimbursed`) that are NULL exactly
+  where the source is blank.
+
+  FFSU and MCOU are distinct utilization types and are never merged or summed
+  by this build. `State = 'XX'` rows are the agency's NATIONAL totals
+  ([convention](https://www.medicaid.gov/faq/2020-04-09/91811)): they include
+  state-suppressed amounts, so XX is NOT the sum of the published state rows
+  and suppressed values must never be inferred by subtraction. The views split
+  them: `sdud_states` / `sdud_national` (plus `sdud` over both vintages).
+  Every suppressed row carries blank prescriptions and total reimbursement
+  (verified). Reimbursement is pre-rebate: SDUD contains no rebate data and
+  cannot establish net Medicaid spending.
+
+  Parsing is the audited strict quoted-CSV read (DuckDB auto-detection
+  mis-sniffed a quoted comma at line 61,144 of the 2025 file; the line is a
+  frozen regression fixture in the build repo), cross-checked cell-for-cell
+  against an independent python csv reader. The `sources` table pins both
+  official files (URL, SHA-256, bytes, Last-Modified, retrieval instant,
+  catalog identity, public-domain license URL).
+
+  The companion weekly national acquisition-cost benchmark is
+  [`Nason/medicaid-nadac-database`](https://huggingface.co/datasets/Nason/medicaid-nadac-database);
+  the two have different release calendars and denominators and are pinned
+  separately.
+quick_start_sql: |
+  -- visible state-level prescription volume by utilization type, 2025
+  SELECT "Utilization Type", quarter_num, sum(prescriptions) AS prescriptions
+  FROM db.sdud_states
+  WHERE year_num = 2025 AND NOT suppressed
+  GROUP BY 1, 2 ORDER BY 1, 2;
+footer: |
+  Build pipeline, frozen plan, controls and tests:
+  https://github.com/ian-nason/medicaid-sdud-database
