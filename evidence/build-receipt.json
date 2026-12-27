@@ -1,0 +1,62 @@
+{
+ "git_commit": "08260245322f75453354a5ee4450d95bdf863210",
+ "command": "python build_database.py",
+ "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+ "built_at": "2026-12-26T20:17:28Z",
+ "plan_frozen_utc": "2026-12-26T19:59:02Z",
+ "db": "medicaid-sdud.duckdb",
+ "db_bytes": 372781056,
+ "db_sha256": "81b2d1e844508a52bd16da164d1409c7293e834fa6b9658b946cccb4b36c2812",
+ "tables": [
+  {
+   "table": "sdud_2025",
+   "rows": 5322430,
+   "sha256": "967c142333655e00d53b061ca8728bddc0155305aeb10cc1077fe8e2fce6a88a",
+   "bytes": 509785751,
+   "grain": [
+    "Utilization Type",
+    "State",
+    "Year",
+    "Quarter",
+    "NDC"
+   ],
+   "checked_utc": "2026-12-26T20:15:15Z"
+  },
+  {
+   "table": "sdud_2026",
+   "rows": 2609544,
+   "sha256": "54313700c09758bbec0f7bc679b7f68e8446e460dffb065b2a4a90711d9c94a4",
+   "bytes": 250134035,
+   "grain": [
+    "Utilization Type",
+    "State",
+    "Year",
+    "Quarter",
+    "NDC"
+   ],
+   "checked_utc": "2026-12-26T20:16:57Z"
+  }
+ ],
+ "views": [
+  "sdud",
+  "sdud_states",
+  "sdud_national"
+ ],
+ "gzip_sources": [
+  {
+   "member": "sdud2025_updated11242026.csv",
+   "gz": "sdud_2025.csv.gz",
+   "gz_bytes": 95701360,
+   "gz_sha256": "7f37baa4eb4528d2348b3151241d77bc1b781dd65fe1bcff76d7c455a2ea10dc",
+   "member_sha256": "967c142333655e00d53b061ca8728bddc0155305aeb10cc1077fe8e2fce6a88a"
+  },
+  {
+   "member": "sdud2026_updated11242026.csv",
+   "gz": "sdud_2026.csv.gz",
+   "gz_bytes": 46889956,
+   "gz_sha256": "01486d51ce99de83fbcdac373ea1afc4ae9b1244c30bd9febfa12cf2c4a5f3c0",
+   "member_sha256": "54313700c09758bbec0f7bc679b7f68e8446e460dffb065b2a4a90711d9c94a4"
+  }
+ ],
+ "duckdb": "1.5.6"
+}

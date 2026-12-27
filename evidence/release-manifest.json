@@ -1,0 +1,197 @@
+{
+  "attach_file": "medicaid-sdud.duckdb",
+  "build": {
+    "built_at": "2026-12-26T20:17:28Z",
+    "command": "python build_database.py",
+    "db": "medicaid-sdud.duckdb",
+    "db_bytes": 372781056,
+    "db_sha256": "81b2d1e844508a52bd16da164d1409c7293e834fa6b9658b946cccb4b36c2812",
+    "duckdb": "1.5.6",
+    "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+    "git_commit": "08260245322f75453354a5ee4450d95bdf863210",
+    "git_remote": "git@github.com:ian-nason/medicaid-sdud-database.git",
+    "gzip_sources": [
+      {
+        "gz": "sdud_2025.csv.gz",
+        "gz_bytes": 95701360,
+        "gz_sha256": "7f37baa4eb4528d2348b3151241d77bc1b781dd65fe1bcff76d7c455a2ea10dc",
+        "member": "sdud2025_updated11242026.csv",
+        "member_sha256": "967c142333655e00d53b061ca8728bddc0155305aeb10cc1077fe8e2fce6a88a"
+      },
+      {
+        "gz": "sdud_2026.csv.gz",
+        "gz_bytes": 46889956,
+        "gz_sha256": "01486d51ce99de83fbcdac373ea1afc4ae9b1244c30bd9febfa12cf2c4a5f3c0",
+        "member": "sdud2026_updated11242026.csv",
+        "member_sha256": "54313700c09758bbec0f7bc679b7f68e8446e460dffb065b2a4a90711d9c94a4"
+      }
+    ],
+    "plan_frozen_utc": "2026-12-26T19:59:02Z",
+    "tables": [
+      {
+        "bytes": 509785751,
+        "checked_utc": "2026-12-26T20:15:15Z",
+        "grain": [
+          "Utilization Type",
+          "State",
+          "Year",
+          "Quarter",
+          "NDC"
+        ],
+        "rows": 5322430,
+        "sha256": "967c142333655e00d53b061ca8728bddc0155305aeb10cc1077fe8e2fce6a88a",
+        "table": "sdud_2025"
+      },
+      {
+        "bytes": 250134035,
+        "checked_utc": "2026-12-26T20:16:57Z",
+        "grain": [
+          "Utilization Type",
+          "State",
+          "Year",
+          "Quarter",
+          "NDC"
+        ],
+        "rows": 2609544,
+        "sha256": "54313700c09758bbec0f7bc679b7f68e8446e460dffb065b2a4a90711d9c94a4",
+        "table": "sdud_2026"
+      }
+    ],
+    "tree_state": "clean",
+    "views": [
+      "sdud",
+      "sdud_states",
+      "sdud_national"
+    ]
+  },
+  "coverage": {
+    "data_date_range": "2025-01-01..2026-06-30"
+  },
+  "dataset_id": "medicaid-sdud",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 372781056,
+      "name": "medicaid-sdud.duckdb",
+      "role": "database",
+      "sha256": "81b2d1e844508a52bd16da164d1409c7293e834fa6b9658b946cccb4b36c2812"
+    },
+    {
+      "bytes": 9970,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "cf686e13d3c6e382e6e88519e8caf3f0b4e1fb206e159ad262b3d23b9040a63f"
+    }
+  ],
+  "hf_repo": "Nason/medicaid-sdud-database",
+  "manifest_version": 2,
+  "publication": {
+    "command": "/home/inason/datapond-maintenance/medicaid-sdud-database/.venv/lib/python3.12/site-packages/datapond_build/publish.py --db /home/inason/datapond-scratch/run-20261226b-fable/medicaid/build-sdud/medicaid-sdud.duckdb --dictionary DICTIONARY.md --dataset-id medicaid-sdud --source-manifest evidence/sources-manifest.json --build-receipt /home/inason/datapond-scratch/run-20261226b-fable/medicaid/build-sdud/build-receipt.json --data-date-range 2025-01-01..2026-06-30 --manifest-out evidence/release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+    "git_commit": "08260245322f75453354a5ee4450d95bdf863210",
+    "published_at": "2026-12-26T20:17:30Z"
+  },
+  "reader_checks": {
+    "python": {
+      "base_tables": 3,
+      "duckdb": "1.5.6",
+      "first_table": "sdud_2025",
+      "first_table_rows": 5322430
+    },
+    "r": {
+      "base_tables": 3,
+      "duckdb": "1.5.5",
+      "first_table": "sdud_2025",
+      "first_table_rows": 5322430,
+      "rscript": "/home/inason/miniconda3/envs/datapond-r/bin/Rscript"
+    }
+  },
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.usa.gov/publicdomain/label/1.0/",
+    "license_name": "us-public-domain"
+  },
+  "schema": {
+    "table_rows": {
+      "sdud_2025": 5322430,
+      "sdud_2026": 2609544,
+      "sources": 2
+    },
+    "tables": 3,
+    "technical_tables_excluded": [
+      "_columns",
+      "_metadata"
+    ],
+    "total_rows": 7931976,
+    "views": [
+      "sdud",
+      "sdud_national",
+      "sdud_states"
+    ]
+  },
+  "sources": {
+    "catalog": {
+      "license_label": "https://www.usa.gov/publicdomain/label/1.0/",
+      "publisher": "Centers for Medicare & Medicaid Services, data.medicaid.gov",
+      "retrieved_utc": "2026-12-26T19:46:27Z",
+      "sha256": "f295d79c87d9d06d0334edab908bb49ca4a0fd4a705a0a929c76e4cebc89a73e",
+      "url": "https://data.medicaid.gov/data.json"
+    },
+    "files": {
+      "sdud_2025": {
+        "bytes": 509785751,
+        "catalog_modified": "2026-11-24T16:28:32Z",
+        "dataset_uuid": "158a1baa-5506-400a-8ec3-97756f0b0536",
+        "edition": "2025 file as restated 2026-11-24 (sdud2025_updated11242026.csv)",
+        "etag": "\"c34bd973e8e8e4843d2846a8e85ec630:1796663502.997802\"",
+        "last_modified": "Mon, 07 Dec 2026 17:11:42 GMT",
+        "license": "https://www.usa.gov/publicdomain/label/1.0/",
+        "retrieved_utc": "2026-12-26T19:47:31Z",
+        "rows": 5322430,
+        "sha256": "967c142333655e00d53b061ca8728bddc0155305aeb10cc1077fe8e2fce6a88a",
+        "title": "State Drug Utilization Data 2025",
+        "url": "https://download.medicaid.gov/data/sdud2025_updated11242026.csv"
+      },
+      "sdud_2026": {
+        "bytes": 250134035,
+        "catalog_modified": "2026-11-24T18:57:05Z",
+        "dataset_uuid": "2957a7f9-9a15-453e-9afd-3bbdcbac8fd3",
+        "edition": "2026 file as published/restated 2026-11-24 (sdud2026_updated11242026.csv; partial year)",
+        "etag": "\"c5368ab11c2743e9468228c7c6b08508:1795549235.954437\"",
+        "last_modified": "Tue, 24 Nov 2026 19:40:35 GMT",
+        "license": "https://www.usa.gov/publicdomain/label/1.0/",
+        "retrieved_utc": "2026-12-26T19:47:41Z",
+        "rows": 2609544,
+        "sha256": "54313700c09758bbec0f7bc679b7f68e8446e460dffb065b2a4a90711d9c94a4",
+        "title": "State Drug Utilization Data 2026",
+        "url": "https://download.medicaid.gov/data/sdud2026_updated11242026.csv"
+      }
+    },
+    "frozen_utc": "2026-12-26T19:59:02Z",
+    "landing": [
+      "https://data.medicaid.gov/dataset/158a1baa-5506-400a-8ec3-97756f0b0536",
+      "https://data.medicaid.gov/dataset/2957a7f9-9a15-453e-9afd-3bbdcbac8fd3"
+    ],
+    "national_total_faq": "https://www.medicaid.gov/faq/2020-04-09/91811",
+    "parse": "read_csv(all_varchar=true, header=true, delim=',', quote='\"', escape='\"', strict_mode=true) + force_not_null on every source column (blanks load as '')",
+    "raw_retained": "gzipped exact copies (deterministic gzip, roundtrip-verified to the pinned sha256) under sources/ in the HF release repo only (over GitHub's file-size limit); identities pinned in plan.json and locks/source-lock.json",
+    "restatements_note": "data.medicaid.gov restates PRIOR years: on 2026-11-24 the 2021-2026 files were all re-issued (sdudYYYY_updated11242026.csv) and the 2020 file carries updatedJuly2026; check recent historical distributions for revisions before assuming a later calendar year supersedes."
+  },
+  "verified": {
+    "data_revision": "1cc467e2222a12db891bc589cfb6101bfd8f6a69",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "medicaid-sdud.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "8e504df005b3f6c6b65a0e68b7ca83594db7d5e8",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/medicaid-sdud-database/resolve/8e504df005b3f6c6b65a0e68b7ca83594db7d5e8/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/medicaid-sdud-database/resolve/8e504df005b3f6c6b65a0e68b7ca83594db7d5e8/README.md",
+      "medicaid-sdud.duckdb": "https://huggingface.co/datasets/Nason/medicaid-sdud-database/resolve/8e504df005b3f6c6b65a0e68b7ca83594db7d5e8/medicaid-sdud.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/medicaid-sdud-database/resolve/8e504df005b3f6c6b65a0e68b7ca83594db7d5e8/release-manifest.json"
+    },
+    "verified_at": "2026-12-26T20:18:58Z"
+  }
+}

@@ -1,0 +1,5 @@
+{
+ "sources_commit": "e6aafaf3e51c7f9da263f1b399611723f3de3bc9",
+ "verified_objects": 3,
+ "verification": "exact identity (LFS sha256+size / git blob OID+size) at the final revision"
+}

@@ -1,0 +1,252 @@
+{
+ "replayed_utc": "2026-12-27T05:16:15Z",
+ "expected_totals": {
+  "source": "expected totals for the 2025 pair",
+  "cells": {
+   "total": 2404355,
+   "covered": 2166218
+  },
+  "prescriptions": {
+   "total": 719351579,
+   "covered": 688724354
+  },
+  "coverage_rate_pct": 95.74
+ },
+ "match": "exact",
+ "results": {
+  "nadac_snapshot_exclusions": {
+   "columns": [
+    "q",
+    "rows_at_snapshot",
+    "future_effective_excluded",
+    "multi_price_ndcs_dropped"
+   ],
+   "rows": [
+    [
+     1,
+     30330,
+     0,
+     0
+    ],
+    [
+     2,
+     30324,
+     0,
+     0
+    ],
+    [
+     3,
+     30492,
+     0,
+     0
+    ],
+    [
+     4,
+     30499,
+     161,
+     0
+    ]
+   ]
+  },
+  "coverage_by_quarter": {
+   "columns": [
+    "q",
+    "n",
+    "covered",
+    "total_visible_rx",
+    "covered_rx"
+   ],
+   "rows": [
+    [
+     1,
+     602125,
+     544262,
+     183082902,
+     175561021
+    ],
+    [
+     2,
+     600689,
+     541737,
+     176688713,
+     169541673
+    ],
+    [
+     3,
+     600652,
+     540942,
+     180729478,
+     172584149
+    ],
+    [
+     4,
+     600889,
+     539277,
+     178850486,
+     171037511
+    ]
+   ]
+  },
+  "coverage_by_quarter_and_utilization_type": {
+   "columns": [
+    "q",
+    "util_type",
+    "visible_cells",
+    "covered_cells",
+    "unmatched_cells",
+    "visible_rx",
+    "covered_rx",
+    "unmatched_rx"
+   ],
+   "rows": [
+    [
+     1,
+     "FFSU",
+     263244,
+     244248,
+     18996,
+     74706628,
+     72922338,
+     1784290
+    ],
+    [
+     1,
+     "MCOU",
+     338881,
+     300014,
+     38867,
+     108376274,
+     102638683,
+     5737591
+    ],
+    [
+     2,
+     "FFSU",
+     262666,
+     242845,
+     19821,
+     71210007,
+     69396961,
+     1813046
+    ],
+    [
+     2,
+     "MCOU",
+     338023,
+     298892,
+     39131,
+     105478706,
+     100144712,
+     5333994
+    ],
+    [
+     3,
+     "FFSU",
+     262378,
+     242299,
+     20079,
+     75886430,
+     73944720,
+     1941710
+    ],
+    [
+     3,
+     "MCOU",
+     338274,
+     298643,
+     39631,
+     104843048,
+     98639429,
+     6203619
+    ],
+    [
+     4,
+     "FFSU",
+     262728,
+     241922,
+     20806,
+     73973942,
+     71909859,
+     2064083
+    ],
+    [
+     4,
+     "MCOU",
+     338161,
+     297355,
+     40806,
+     104876544,
+     99127652,
+     5748892
+    ]
+   ]
+  },
+  "sdud_exclusions_by_quarter_and_utilization_type": {
+   "columns": [
+    "q",
+    "util_type",
+    "suppressed_state_cells",
+    "national_rows_excluded_visible",
+    "national_rows_excluded_suppressed"
+   ],
+   "rows": [
+    [
+     1,
+     "FFSU",
+     328743,
+     28654,
+     9992
+    ],
+    [
+     1,
+     "MCOU",
+     322619,
+     31149,
+     10799
+    ],
+    [
+     2,
+     "FFSU",
+     325302,
+     28536,
+     10028
+    ],
+    [
+     2,
+     "MCOU",
+     321895,
+     31080,
+     10707
+    ],
+    [
+     3,
+     "FFSU",
+     325626,
+     28752,
+     9982
+    ],
+    [
+     3,
+     "MCOU",
+     323515,
+     31120,
+     10370
+    ],
+    [
+     4,
+     "FFSU",
+     322440,
+     28634,
+     9947
+    ],
+    [
+     4,
+     "MCOU",
+     326774,
+     31033,
+     10378
+    ]
+   ]
+  }
+ }
+}
