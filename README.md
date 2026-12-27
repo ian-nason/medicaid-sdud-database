@@ -17,7 +17,7 @@ State Drug Utilization Data (SDUD) files for 2025 (full year, restated
   quote='"', escape='"', strict_mode=true`, `force_not_null`), cross-checked
   cell-for-cell against an independent python `csv` read. DuckDB
   auto-detection mis-sniffed the quoted comma at physical line 61,144 of the
-  2025 file (codex-audit-20261226 finding); `tests/fixtures/` freezes that
+  2025 file; `tests/fixtures/` freezes that
   line as a regression fixture.
 * data.medicaid.gov RESTATES prior years (2021-2026 all re-issued
   2026-11-24): check recent historical distributions for revisions before
@@ -37,8 +37,8 @@ uv sync
 SDUD_DB=build/medicaid-sdud.duckdb .venv/bin/pytest -q
 ```
 
-`plan.json` freezes every control the build re-asserts (the 2025 file controls
-replicate the codex-audit-20261226 pilot exactly). `examples/` holds the
+`plan.json` freezes every control the build re-asserts (row counts, keys,
+null patterns and dates for each file). `examples/` holds the
 NADAC x SDUD benchmark-coverage example shared with
 [medicaid-nadac-database](https://github.com/ian-nason/medicaid-nadac-database),
 including its frozen expected results and published exclusions.

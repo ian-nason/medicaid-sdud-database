@@ -40,7 +40,7 @@ intro: |
   (verified). Reimbursement is pre-rebate: SDUD contains no rebate data and
   cannot establish net Medicaid spending.
 
-  Parsing is the audited strict quoted-CSV read (DuckDB auto-detection
+  Parsing is a strict quoted-CSV read (DuckDB auto-detection
   mis-sniffed a quoted comma at line 61,144 of the 2025 file; the line is a
   frozen regression fixture in the build repo), cross-checked cell-for-cell
   against an independent python csv reader. The `sources` table pins both
